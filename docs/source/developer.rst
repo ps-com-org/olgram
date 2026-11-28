@@ -41,7 +41,10 @@
 
 3. В каталоге с репозиторием (рядом с файлами .yaml) создайте файл .env и заполните его, как в инструкции выше
 
-4. Запустите на сервере реверс-прокси traefik (пример: docker-compose-traefik.yaml), если он ещё не запущен
+4. Запустите на сервере реверс-прокси traefik (пример: docker-compose-traefik.yaml, рядом с ним нужен .env
+   с ``ACME_EMAIL``), если он ещё не запущен. Если traefik уже есть, укажите в .env olgram его настройки:
+   ``TRAEFIK_NETWORK``, ``TRAEFIK_ENTRYPOINT``, ``TRAEFIK_CERTRESOLVER`` (см. example.env).
+   Домен для маршрутизации берётся из ``WEBHOOK_HOST``
 
 5. Соберите и запустите сервер:
 
