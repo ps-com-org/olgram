@@ -2,11 +2,20 @@
 # Живёт на сервере отдельно от olgram (своя папка, свой `docker compose up -d`)
 # и обслуживает все сервисы на хосте через общую сеть `traefik`.
 # Сервисы подключаются к ней как к external-сети, см. docker-compose-prod.yaml.
+
+# Ограничение размера логов: до 3 файлов по 10 МБ на контейнер
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   traefik:
-    image: traefik:v3.6
+    image: traefik:v3.8
     container_name: traefik
     restart: unless-stopped
+    logging: *default-logging
     ports:
       - "80:80"
       - "443:443"

@@ -1,18 +1,28 @@
 # Production-конфигурация сервера.
 # Реверс-прокси traefik запускается на сервере отдельно (пример: docker-compose-traefik.yaml)
 # и должен быть поднят раньше: он создаёт общую сеть `traefik`.
+
+# Ограничение размера логов: до 3 файлов по 10 МБ на контейнер
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   postgres:
     image: postgres:18
     restart: unless-stopped
+    logging: *default-logging
     env_file:
       - .env
     volumes:
       # с 18-й версии volume монтируется в /var/lib/postgresql (PGDATA = /var/lib/postgresql/18/docker)
       - database:/var/lib/postgresql
   redis:
-    image: 'valkey/valkey:9.0.1'
+    image: 'valkey/valkey:9.2'
     restart: unless-stopped
+    logging: *default-logging
     volumes:
       - redis-db:/data
     env_file:
@@ -20,6 +30,7 @@ services:
   olgram:
     build: .
     restart: unless-stopped
+    logging: *default-logging
     networks:
       - default
       - traefik
