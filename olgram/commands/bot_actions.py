@@ -10,7 +10,7 @@ from olgram.utils.mix import send_stored_message
 from aiogram.utils import exceptions
 from aiogram import Bot as AioBot
 from olgram.models.models import Bot, BotStartMessage, BotSecondMessage, CaptchaType
-from server.server import unregister_token
+from server.server import unregister_token, ensure_webhook
 from locales.locale import _
 
 
@@ -187,3 +187,33 @@ async def go_mailing(bot: Bot, context: dict) -> int:
             pass
 
     return count
+
+
+async def check_webhook(bot: Bot, call: types.CallbackQuery):
+    """
+    Пользователь проверяет подключение бота: вебхук в Telegram проверяется и перерегистрируется,
+    результат приходит отдельным сообщением от основного бота
+    """
+    await call.answer(_("Проверяю подключение..."))
+    status = await ensure_webhook(bot, force=True)
+
+    if status.token_invalid:
+        text = _("❌ Telegram не принимает токен бота @{0}: вероятно, бот удалён или токен сброшен в @BotFather. "
+                 "Удалите бота в Olgram и добавьте заново с новым токеном.").format(bot.name)
+    elif status.error:
+        text = _("❌ Не удалось подключить бота @{0}: {1}").format(bot.name, status.error)
+    elif status.url == status.expected_url and not status.last_error_message:
+        text = _("✅ Бот @{0} подключён, сообщения доставляются.").format(bot.name)
+    else:
+        text = _("🔄 Бот @{0} переподключён.").format(bot.name)
+        if status.url != status.expected_url:
+            text += "\n" + _("Адрес был: {0}").format(status.url or _("не задан"))
+        if status.pending_update_count:
+            text += "\n" + _("Сообщений в очереди: {0}, Telegram доставит их в ближайшее время.").format(
+                status.pending_update_count)
+
+    if status.last_error_message and not status.token_invalid:
+        when = status.last_error_date.strftime("%Y-%m-%d %H:%M UTC") if status.last_error_date else "?"
+        text += "\n" + _("Последняя ошибка доставки ({0}): {1}").format(when, status.last_error_message)
+
+    await call.message.answer(text, disable_web_page_preview=True)

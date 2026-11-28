@@ -266,6 +266,17 @@ async def send_bot_settings_menu(bot: Bot, call: types.CallbackQuery):
             ),
         ),
     )
+    keyboard.insert(
+        types.InlineKeyboardButton(
+            text=_("Проверить подключение"),
+            callback_data=menu_callback.new(
+                level=3,
+                bot_id=bot.id,
+                operation="webhook",
+                chat=empty,
+            ),
+        ),
+    )
     is_promo = await bot.is_promo()
     if is_promo:
         keyboard.insert(
@@ -850,6 +861,8 @@ async def callback(call: types.CallbackQuery, callback_data: dict, state: FSMCon
                 case "olgram_text":
                     await bot_actions.olgram_text(bot, call)
                     return await send_bot_settings_menu(bot, call)
+                case "webhook":
+                    return await bot_actions.check_webhook(bot, call)
                 case "reset_text":
                     await bot_actions.reset_bot_text(bot, call, state)
                     return await send_bot_text_menu(bot, call, state=state)

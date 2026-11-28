@@ -835,3 +835,33 @@ msgstr "Correct! Please send your message again."
 #~ "\n"
 #~ "\n"
 #~ "This bot was created using @OlgramBot"
+
+msgid "Проверить подключение"
+msgstr "Check connection"
+
+msgid "Проверяю подключение..."
+msgstr "Checking connection..."
+
+msgid "❌ Telegram не принимает токен бота @{0}: вероятно, бот удалён или токен сброшен в @BotFather. Удалите бота в Olgram и добавьте заново с новым токеном."
+msgstr "❌ Telegram rejects the token of bot @{0}: the bot was probably deleted or its token was revoked in @BotFather. Delete the bot in Olgram and add it again with a new token."
+
+msgid "❌ Не удалось подключить бота @{0}: {1}"
+msgstr "❌ Failed to connect bot @{0}: {1}"
+
+msgid "✅ Бот @{0} подключён, сообщения доставляются."
+msgstr "✅ Bot @{0} is connected, messages are being delivered."
+
+msgid "🔄 Бот @{0} переподключён."
+msgstr "🔄 Bot @{0} has been reconnected."
+
+msgid "Адрес был: {0}"
+msgstr "Previous address: {0}"
+
+msgid "не задан"
+msgstr "not set"
+
+msgid "Сообщений в очереди: {0}, Telegram доставит их в ближайшее время."
+msgstr "Messages in queue: {0}, Telegram will deliver them shortly."
+
+msgid "Последняя ошибка доставки ({0}): {1}"
+msgstr "Last delivery error ({0}): {1}"

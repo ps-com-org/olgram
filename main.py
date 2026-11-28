@@ -16,7 +16,7 @@ import olgram.commands.promo  # noqa: F401
 import olgram.commands.admin  # noqa: F401
 from locales.locale import _
 
-from server.server import main as server_main
+from server.server import main as server_main, resync_webhooks
 
 
 async def init_database():
@@ -59,6 +59,8 @@ def main():
     if not args.noserver:
         print("Run olgram server")
         loop.create_task(server_main().start())
+        # вебхуки пользовательских ботов: перерегистрировать пустые и устаревшие (смена домена, сбой DNS)
+        loop.create_task(resync_webhooks())
 
     loop.run_forever()
 
